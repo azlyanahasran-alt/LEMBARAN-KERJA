@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lembaran Kerja: Permainan Tradisional vs Moden</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Tetapan Warna Khas Tailwind */
+        :root {
+            --color-primary: #f97316; /* Oren Terang */
+            --color-secondary: #3b82f6; /* Biru */
+            --color-success: #10b981; /* Hijau */
+            --color-error: #ef4444; /* Merah */
+        }
+        
+        /* Font yang lebih sesuai untuk kanak-kanak */
+        body {
+            font-family: 'Comic Sans MS', 'Crayon', cursive, sans-serif;
+            background-color: #f0f9ff; /* Biru Awan */
+        }
+
+        /* Gaya Khusus untuk Kad Soalan */
+        .question-card {
+            background-color: #ffffff;
+            border-left: 8px solid var(--color-secondary);
+            transition: all 0.3s ease;
+        }
+        
+        /* Gaya untuk Pilihan Jawapan */
+        .option-label {
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .option-label:hover {
+            background-color: #fef3c7; /* Kuning Pucat Hover */
+        }
+
+        /* Gaya untuk Keputusan (Betul/Salah) */
+        .correct-answer {
+            background-color: #d1fae5; /* Latar Belakang Hijau Sangat Pucat */
+            border-color: var(--color-success);
+        }
+
+        .incorrect-answer {
+            background-color: #fee2e2; /* Latar Belakang Merah Sangat Pucat */
+            border-color: var(--color-error);
+        }
+
+        .result-icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        
+        <header class="bg-gradient-to-r from-yellow-400 to-orange-500 p-6 rounded-2xl shadow-xl mb-8 border-b-4 border-yellow-700">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-white text-shadow-lg">
+                🚀 Lembaran Kerja Ceria! 🪁
+            </h1>
+            <p class="text-white mt-1 text-lg">Permainan Tradisional vs Moden</p>
+        </header>
+
+        <div class="bg-white p-6 rounded-xl shadow-lg mb-8 border-4 border-blue-400">
+            <h2 class="text-xl font-bold text-blue-600 mb-4">Sila Isi Maklumat Anda:</h2>
+            <div class="space-y-4">
+                <div>
+                    <label for="studentName" class="block text-gray-700 font-semibold mb-1">Nama Saya:</label>
+                    <input type="text" id="studentName" class="w-full p-3 border-2 border-orange-300 rounded-lg focus:ring-4 focus:ring-orange-200" placeholder="Contoh: Ali bin Abu">
+                </div>
+                <div>
+                    <label for="studentClass" class="block text-gray-700 font-semibold mb-1">Kelas Saya:</label>
+                    <input type="text" id="studentClass" class="w-full p-3 border-2 border-orange-300 rounded-lg focus:ring-4 focus:ring-orange-200" placeholder="Contoh: Pra Cemerlang">
+                </div>
+            </div>
+        </div>
+
+        <form id="quizForm" class="space-y-6">
+
+            <div class="question-card p-6 rounded-xl shadow-lg border-blue-400">
+                <p class="text-lg font-bold text-gray-800 mb-4">1. Permainan manakah yang paling TUA (Tradisional)?</p>
+                <div class="space-y-3 text-left">
+                    <label class="option-label block p-3 border border-gray-200 rounded-lg bg-gray-50">
+                        <input type="radio" name="q1" value="A" class="mr-3 text-orange-500">
+                        A. Tablet (Game di skrin)
+                    </label>
+                    <label class="option-label block p-3 border border-gray-200 rounded-lg bg-gray-50">
+                        <input type="radio" name="q1" value="B" class="mr-3 text-orange-500">
+                        B. Congkak
+                    </label>
+                    <label class="option-label block p-3 border border-gray-200 rounded-lg bg-gray-50">
+                        <input type="radio" name="q1" value="C" class="mr-3 text-orange-500">
+                        C. Robot Mainan
+                    </label>
+                </div>
+                <div class="result-feedback mt-3 font-bold"></div>
+            </div>
+
+            <div class="question-card p-6 rounded-xl shadow-lg border-blue-400">
+                <p class="text-lg font-bold text-gray-800 mb-4">2. Permainan manakah yang perlukan "PLUG ELEKTRIK" untuk bermain?</p>
+                <div class="space-y-3 text-left">
+                    <label class="option-label block p-3 border border-gray-200 rounded-lg bg-gray-50">
+                        <input type="radio" name="q2" value="A" class="mr-3 text-orange-500">
+                        A. Gasing
+                    </label>
+                    <label class="option-label block p-3 border border-gray-200 rounded-lg bg-gray-50">
+                        <input type="radio" name="q2" value="B" class="mr-3 text-orange-500">
+                        B. Permainan Video (Console)
+                    </label>
+                    <label class="option-label block p-3 border border-gray-200 rounded-lg bg-gray-50">
+                        <input type="radio" name="q2" value="C" class="mr-3 text-orange-500">
+                        C. Guli
+                    </label>
+                </div>
+                <div class="result-feedback mt-3 font-bold"></div>
+            </div>
+
+            <div class="question-card p-6 rounded-xl shadow-lg border-blue-400">
+                <p class="text-lg font-bold text-gray-800 mb-4">3. Permainan manakah yang biasa dimainkan DI LUAR rumah?</p>
+                <div class="space-y-3 text-left">
+                    <label class="option-label block p-3 border border-gray-200 rounded-lg bg-gray-50">
+                        <input type="radio" name="q3" value="A" class="mr-3 text-orange-500">
+                        A. LEGO
+                    </label>
+                    <label class="option-label block p-3 border border-gray-200 rounded-lg bg-gray-50">
+                        <input type="radio" name="q3" value="B" class="mr-3 text-orange-500">
+                        B. Wau
+                    </label>
+                    <label class="option-label block p-3 border border-gray-200 rounded-lg bg-gray-50">
+                        <input type="radio" name="q3" value="C" class="mr-3 text-orange-500">
+                        C. Permainan Komputer
+                    </label>
+                </div>
+                <div class="result-feedback mt-3 font-bold"></div>
+            </div>
+
+            <div class="question-card p-6 rounded-xl shadow-lg border-blue-400">
+                <p class="text-lg font-bold text-gray-800 mb-4">4. Permainan manakah yang perlukan SKRIN untuk melihat?</p>
+                <div class="space-y-3 text-left">
+                    <label class="option-label block p-3 border border-gray-200 rounded-lg bg-gray-50">
+                        <input type="radio" name="q4" value="A" class="mr-3 text-orange-500">
+                        A. Telefon Pintar (Smart Phone)
+                    </label>
+                    <label class="option-label block p-3 border border-gray-200 rounded-lg bg-gray-50">
+                        <input type="radio" name="q4" value="B" class="mr-3 text-orange-500">
+                        B. Batu Seremban
+                    </label>
+                    <label class="option-label block p-3 border border-gray-200 rounded-lg bg-gray-50">
+                        <input type="radio" name="q4" value="C" class="mr-3 text-orange-500">
+                        C. Tuju Selipar
+                    </label>
+                </div>
+                <div class="result-feedback mt-3 font-bold"></div>
+            </div>
+
+            <div class="question-card p-6 rounded-xl shadow-lg border-blue-400">
+                <p class="text-lg font-bold text-gray-800 mb-4">5. Permainan manakah yang TIDAK diperbuat daripada plastik atau elektronik?</p>
+                <div class="space-y-3 text-left">
+                    <label class="option-label block p-3 border border-gray-200 rounded-lg bg-gray-50">
+                        <input type="radio" name="q5" value="A" class="mr-3 text-orange-500">
+                        A. Drone (Kapal terbang kawalan jauh)
+                    </label>
+                    <label class="option-label block p-3 border border-gray-200 rounded-lg bg-gray-50">
+                        <input type="radio" name="q5" value="B" class="mr-3 text-orange-500">
+                        B. Puzzle Plastik
+                    </label>
+                    <label class="option-label block p-3 border border-gray-200 rounded-lg bg-gray-50">
+                        <input type="radio" name="q5" value="C" class="mr-3 text-orange-500">
+                        C. Anak Patung Kayu
+                    </label>
+                </div>
+                <div class="result-feedback mt-3 font-bold"></div>
+            </div>
+
+            <button type="button" onclick="checkAnswers()" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-xl shadow-lg text-2xl transition duration-300 transform hover:scale-105">
+                ✅ Semak Jawapan Saya!
+            </button>
+        </form>
+
+        <div id="results" class="hidden mt-8 p-6 bg-lime-100 border-4 border-lime-600 rounded-xl shadow-2xl">
+            <h2 class="text-3xl font-extrabold text-lime-700 mb-4">Keputusan Anda! 🎉</h2>
+            <p class="text-xl text-gray-800 mb-2">Nama Murid: <span id="outputName" class="font-bold text-purple-600"></span></p>
+            <p class="text-xl text-gray-800 mb-4">Kelas: <span id="outputClass" class="font-bold text-purple-600"></span></p>
+            <p class="text-2xl font-extrabold text-green-700">Markah Penuh: <span id="outputScore" class="text-4xl">0</span> / 5</p>
+            
+            <div class="mt-4 p-4 bg-white border border-lime-300 rounded-lg">
+                <p id="gradeMessage" class="text-lg italic text-gray-600"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const correctAnswers = {
+            q1: 'B', // Congkak
+            q2: 'B', // Permainan Video (Console)
+            q3: 'B', // Wau
+            q4: 'A', // Telefon Pintar
+            q5: 'C'  // Anak Patung Kayu
+        };
+
+        function checkAnswers() {
+            let score = 0;
+            const form = document.getElementById('quizForm');
+            const questions = ['q1', 'q2', 'q3', 'q4', 'q5'];
+            
+            // Dapatkan Maklumat Murid
+            const studentName = document.getElementById('studentName').value || 'Murid Prasekolah';
+            const studentClass = document.getElementById('studentClass').value || '-';
+
+            // Semak Jawapan Setiap Soalan
+            questions.forEach((qId, index) => {
+                const selected = document.querySelector(`input[name="${qId}"]:checked`);
+                const parentDiv = document.querySelector(`.question-card:nth-child(${index + 1})`);
+                const feedbackDiv = parentDiv.querySelector('.result-feedback');
+
+                // Reset gaya & maklum balas
+                parentDiv.classList.remove('correct-answer', 'incorrect-answer');
+                feedbackDiv.innerHTML = '';
+                
+                // Semak jika ada jawapan dipilih
+                if (selected) {
+                    const isCorrect = selected.value === correctAnswers[qId];
+                    const selectedLabel = selected.parentElement;
+
+                    if (isCorrect) {
+                        score++;
+                        parentDiv.classList.add('correct-answer');
+                        feedbackDiv.innerHTML = '<span class="result-icon text-green-600">✅</span> Jawapan BETUL! Bagus.';
+                    } else {
+                        parentDiv.classList.add('incorrect-answer');
+                        feedbackDiv.innerHTML = '<span class="result-icon text-red-600">❌</span> Jawapan SALAH. Cuba lagi.';
+                    }
+                    
+                    // Highlight jawapan yang dipilih
+                    document.querySelectorAll(`input[name="${qId}"]`).forEach(input => {
+                        input.parentElement.classList.remove('bg-yellow-200');
+                    });
+                    selectedLabel.classList.add('bg-yellow-200', 'font-semibold');
+                    
+                } else {
+                    feedbackDiv.innerHTML = '<span class="result-icon text-yellow-600">⚠️</span> Sila Jawab Soalan Ini.';
+                }
+            });
+
+            // Paparkan Keputusan Akhir
+            document.getElementById('outputName').textContent = studentName;
+            document.getElementById('outputClass').textContent = studentClass;
+            document.getElementById('outputScore').textContent = score;
+            
+            const gradeMessage = document.getElementById('gradeMessage');
+            if (score === 5) {
+                gradeMessage.textContent = 'TAHNIAH! Anda mendapat markah penuh! Anda hebat!';
+                document.getElementById('results').classList.remove('border-lime-600', 'bg-lime-100');
+                document.getElementById('results').classList.add('border-green-600', 'bg-green-100');
+            } else if (score >= 3) {
+                gradeMessage.textContent = 'Syabas! Anda telah menjawab dengan baik. Teruskan belajar!';
+                document.getElementById('results').classList.remove('border-green-600', 'bg-green-100');
+                document.getElementById('results').classList.add('border-lime-600', 'bg-lime-100');
+            } else {
+                gradeMessage.textContent = 'Tidak mengapa, cuba lagi! Belajar tentang permainan tradisional dan moden.';
+                document.getElementById('results').classList.remove('border-green-600', 'bg-green-100');
+                document.getElementById('results').classList.add('border-orange-600', 'bg-orange-100');
+            }
+
+
+            document.getElementById('results').classList.remove('hidden');
+            
+            // Skrol ke bahagian keputusan
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>
